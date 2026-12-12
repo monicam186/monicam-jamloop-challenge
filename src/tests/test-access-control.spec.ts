@@ -1,7 +1,6 @@
 import { test, expect, Page } from "@playwright/test";
 import { authFile } from "../../playwright.config";
 
-import { CampaignsPage } from "./pages/campaigns-page";
 import { USER_1_CAMPAIGN } from "./test-data";
 const USER_2_CAMPAIGN = { id: "3", name: "Campaign Three" };
 

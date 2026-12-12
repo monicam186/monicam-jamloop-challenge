@@ -25,7 +25,7 @@ test.describe('Logout tests', () => {
         const homePage = new HomePage(page);
         await homePage.logOut();
         await homePage.expectSignInButton();
-        let cookies = await page.context().cookies();
+        const cookies = await page.context().cookies();
         expect(cookies.find((c) => c.name === "SESSION_TOKEN")).toBeUndefined(); 
     });
 

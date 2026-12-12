@@ -3,6 +3,24 @@
 Environment for all: local, Chrome, http://localhost:3000. 
 Test accounts `1@test.com` / `2@test.com`, password `Test123`.
 
+**Expected:** Redirect to `/login`.
+**Actual:** Full campaign details (name, budget, targeting) are shown.
+**Test:** `test_logged_out_user_is_redirected_to_login`
+
+
+
+---
+
+## BUG-000:  
+
+**Severity:** Critical (Fails pnpm build)
+**Steps**
+1. Run pnpm build to build the project in VS Code terminal
+
+**Expected:** Build should complete without errors
+**Actual:** Error: `./src/lib/mock-db.ts`
+`182:5  Error: '_userId' is defined but never used.  @typescript-eslint/no-unused-vars`
+
 ---
 
 ## BUG-001: Campaign detail page is readable without a session
@@ -87,20 +105,33 @@ Test accounts `1@test.com` / `2@test.com`, password `Test123`.
 
 ---
 
+## BUG-009: Strict Session timeout 
+**Severity:** Medium
+**Steps:** Stay logged in for 30 mins with no activity
+**Expected:** User should be logged out after 30 mins and routed to login page 
+**Actual:** User continues to stay logged in 
+
+---
+
 ## Observations (lower priority)
 
-- **Budget regex is unanchored** (`/[0-9]*/` in `types/campaign.ts`): values like `abc` or `-5` pass validation.
-- **Date message mismatch:** error says "on or after start date" but same-day campaigns are not accepted.
-- **Session cookie is unsigned JSON:** editable in DevTools (acknowledged as a mock in code comments).
-- **Redundant element:** `SIGN IN` button is still present on sign-in form Page.
+- **Redundant elements:** `SIGN IN` button is still present on sign-in form Page. `CAMPAIGNS` present on Campaigns page.
 
  **Campaign Details Form:**
-- **No user prompts after creating and saving edited campaigns to indicate successful creation/updation.
-- **No obvious navigation button on campaign details form to go back/cancel update.
+- Date message mismatch: error says "on or after start date" but same-day campaigns are not accepted.
+- Campaign Budget field is not type-checked: values like `abc` or `-5` pass validation.
+- No user prompts after creating and saving edited campaigns to indicate successful creation/updation.
+- No intuitive navigation options on campaign details form to go back/cancel update.
   E.g. Cancel or back button should be present at the bottom next to Create Campaign/Save Campaign button to enable navigation away from the page.
-- **No format indicators for Geography fields on campaign details form. (Ideally these should be prepopulated dropdowns) 
+- No format indicators for Geography fields on campaign details form. (Ideally these should be prepopulated dropdowns) 
   E.g. Country name could be USA or United States - Needs format checking. Zip Code could be ##### or #####-####.
-- **No indication of mandatory fields using asterisk * on campaign details page.
-- **Browser autofill styling turns the field blue and cuts off the field labels.
-- **No x button to deselect the selected options in the multiple-select dropdowns like Publishers, Devices, etc.
-- **Duplicate campaign names are allowed
+- No indication of mandatory fields using asterisk * on campaign details page.
+- Browser autofill styling turns the field blue and cuts off the field labels.
+- No x button to deselect the selected options in the multiple-select dropdowns like Publishers, Devices, etc.
+- Duplicate campaign names are allowed
+
+**Logout**
+- No prompt to confirm if the logout action was intentional. A user may accidentally click logout and be logged out from the application.
+
+**Login
+- No autofill suggestion fields for Login form fields

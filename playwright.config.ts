@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 export const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 export const authFile = "playwright/.auth/user.json";
 
-const preAuthSpecs = /(test_login|test_logout|test_homepage)\.spec\.ts/;
+const preAuthSpecs = /(test-login|test-logout|test-homepage)\.spec\.ts/;
 
 export default defineConfig({
   testDir: "./src/tests",
@@ -13,7 +13,7 @@ export default defineConfig({
 
   use: {
     baseURL,
-    headless: false,
+    headless: !!process.env.CI,
     trace: "on-first-retry",
   },
   projects: [
